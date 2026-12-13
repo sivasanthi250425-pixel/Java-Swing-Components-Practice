@@ -1,0 +1,27 @@
+
+import javax.swing.*;
+import java.awt.*;
+
+public class CardLayout {
+    public static void main(String[] args) {
+        JFrame f = new JFrame("CardLayout");
+
+        java.awt.CardLayout card = new java.awt.CardLayout();
+        JPanel panel = new JPanel(card);
+
+        panel.add(new JLabel("Apple"), "1");
+        panel.add(new JLabel("Banana"), "2");
+        panel.add(new JLabel("Mango"), "3");
+
+        JButton next = new JButton("Next");
+
+        next.addActionListener(e -> card.next(panel));
+
+        f.add(panel, BorderLayout.CENTER);
+        f.add(next, BorderLayout.SOUTH);
+
+        f.setSize(300, 200);
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setVisible(true);
+    }
+}
